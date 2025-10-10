@@ -1,25 +1,45 @@
+// src/components/SourcesPanel.jsx
+import React from "react";
 import SourceCard from "./SourceCard";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGlobe } from '@fortawesome/free-solid-svg-icons';
-const SourcesPanel = ({ sources }) => {
-  return (
-    <div
-      className="p-3 rounded shadow-sm"
-      style={{ backgroundColor: "#ffffff", maxHeight: "400px", overflowY: "auto" }}
-    >
-      <h6 className="fw-bold mb-3">
-                    <FontAwesomeIcon icon={faGlobe} color="#3A5DFF" size="md" className="me-2"/>
 
-         Sources</h6>
-      {sources.map((src, idx) => (
-        <SourceCard
-          key={idx}
-          title={src.title}
-          snippet={src.snippet}
-          url={src.url}
-        />
-      ))}
-    </div>
+const SourcesPanel = ({ sources = [] }) => {
+  // Graceful empty state
+  if (!sources || sources.length === 0) {
+    return (
+      <aside
+        className="p-3 shadow-sm"
+        style={{ background: "#fff", borderRadius: "12px" }}
+      >
+        <h6 className="mb-2 fw-bold" style={{ color: "var(--gaast-primary)" }}>
+          Sources
+        </h6>
+        <div className="text-muted">No sources for this answer yet.</div>
+      </aside>
+    );
+  }
+
+  return (
+    <aside
+      className="p-3 shadow-sm"
+      style={{ background: "#fff", borderRadius: "12px" }}
+    >
+      <h6 className="mb-3 fw-bold d-flex align-items-center" style={{ color: "var(--gaast-primary)" }}>
+        <span className="me-2" aria-hidden>🌐</span>
+        Sources
+      </h6>
+
+      <div className="sources-scroll">
+        {sources.map((s, i) => (
+          <SourceCard
+            key={s.id || i}
+            title={s.title}
+            snippet={s.snippet}
+            url={s.link}
+            source={s.source || "Web"}  // e.g., "GAAST" or "Web"
+          />
+        ))}
+      </div>
+    </aside>
   );
 };
 
